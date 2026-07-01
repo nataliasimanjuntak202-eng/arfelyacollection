@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARFELYA | Toko Photocard K-Pop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; font-family: 'Outfit', sans-serif; }
+
+    /* ── LAYOUT UTAMA: header atas + (sidebar kiri | konten kanan) ── */
+    .frame-wrapper {
+      display: grid;
+      grid-template-rows: 64px 1fr;
+      grid-template-columns: 220px 1fr;
+      height: 100vh;
+    }
+
+    /* ── HEADER (bentang penuh 2 kolom) ── */
+    .frame-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #1a0f33 0%, #3b0764 50%, #831843 100%);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .frame-header .brand {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .frame-header .dot { color: rgba(192,132,252,0.4); font-size: 18px; }
+    .frame-header .tagline {
+      font-size: 12px;
+      color: rgba(212,200,238,0.75);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── SIDEBAR KIRI ── */
+    .frame-sidebar {
+      background: #0a061a;
+      border-right: 1px solid rgba(192,132,252,0.15);
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(192,132,252,0.4);
+      padding: 0 20px 12px;
+    }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      color: #c4b5e8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .sidebar-nav li a:hover {
+      background: rgba(192,132,252,0.08);
+      color: #f0e6ff;
+      border-left-color: #c084fc;
+    }
+    .sidebar-nav li a.active {
+      background: rgba(192,132,252,0.12);
+      color: #f0e6ff;
+      border-left-color: #f472b6;
+    }
+    .sidebar-nav li a .nav-icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(192,132,252,0.1);
+      font-size: 11px;
+      color: rgba(192,132,252,0.35);
+      text-align: center;
+    }
+
+    /* ── AREA KONTEN (iframe) ── */
+    .frame-content { overflow: hidden; background: #0f0a1e; }
+    .frame-content iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── MODE TERANG (diaktifkan lewat class theme-light di <body>) ── */
+    body.theme-light .frame-header {
+      background: linear-gradient(135deg, #f4effc 0%, #ede0fb 50%, #fbe3ee 100%);
+      border-bottom: 1px solid rgba(147,51,234,0.2);
+    }
+    body.theme-light .frame-header .tagline { color: rgba(90,64,128,0.85); }
+    body.theme-light .frame-header .dot { color: rgba(124,58,237,0.4); }
+    body.theme-light #btn-tema-global {
+      background: rgba(124,58,237,0.1) !important;
+      border-color: rgba(124,58,237,0.35) !important;
+      color: #4a2d7a !important;
+    }
+    body.theme-light .frame-sidebar {
+      background: #faf7ff;
+      border-right: 1px solid rgba(147,51,234,0.15);
+    }
+    body.theme-light .sidebar-label { color: rgba(124,58,237,0.5); }
+    body.theme-light .sidebar-nav li a { color: #5a4080; }
+    body.theme-light .sidebar-nav li a:hover {
+      background: rgba(147,51,234,0.08);
+      color: #2d1f4e;
+      border-left-color: #9333ea;
+    }
+    body.theme-light .sidebar-nav li a.active {
+      background: rgba(147,51,234,0.12);
+      color: #2d1f4e;
+      border-left-color: #db2777;
+    }
+    body.theme-light .sidebar-footer {
+      border-top: 1px solid rgba(147,51,234,0.12);
+      color: rgba(124,58,237,0.45);
+    }
+    body.theme-light .frame-content { background: #f4effc; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="frame-wrapper">
+
+  <!-- HEADER ATAS -->
+  <header class="frame-header" style="position: relative;">
+    <span class="brand"> ARFELYA </span>
+    <span class="dot">·</span>
+    <span class="tagline">Toko Photocard K-Pop Original &amp; Terpercaya</span>
+    
+    <!-- Tombol Tema Global -->
+    <button id="btn-tema-global" style="position: absolute; right: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(192,132,252,0.4); border-radius: 50px; cursor: pointer; padding: 6px 14px; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: #f0e6ff; display: flex; align-items: center; gap: 6px; transition: all 0.3s;">
+      <span id="icon-tema">☀️</span> <span id="text-tema">Terang</span>
+    </button>
+  </header>
+
+  <!-- SIDEBAR KIRI -->
+  <aside class="frame-sidebar">
+    <div class="sidebar-label">Menu Utama</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="beranda.html" target="konten" class="active" onclick="setActive(this)">
+          <span class="nav-icon">🏠</span> Beranda
+        </a>
+      </li>
+      <li>
+        <a href="menu.html" target="konten" onclick="setActive(this)">
+          <span class="nav-icon">🛍️</span> Koleksi
+        </a>
+      </li>
+      <li>
+        <a href="reservasi.html" target="konten" onclick="setActive(this)">
+          <span class="nav-icon">📝</span> Pemesanan
+        </a>
+      </li>
+      <li>
+        <a href="kontak.html" target="konten" onclick="setActive(this)">
+          <span class="nav-icon">📞</span> Kontak &amp; Info
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">© 2026 ARFELYA</div>
+  </aside>
+
+  <!-- AREA KONTEN -->
+  <main class="frame-content">
+    <iframe name="konten" id="konten" src="beranda.html" title="Konten ARFELYA"></iframe>
+  </main>
+
+</div>
+
+<script>
+  // Highlight menu aktif saat link sidebar diklik
+  function setActive(el) {
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Sinkronisasi sidebar aktif saat halaman di dalam iframe berubah
+  // (misal: klik link antar halaman dari dalam konten)
+  document.getElementById('konten').addEventListener('load', function () {
+    var src = this.contentWindow.location.href;
+    document.querySelectorAll('.sidebar-nav a').forEach(function (a) {
+      a.classList.remove('active');
+      // Cocokkan nama file href dengan URL yang sedang dimuat di iframe
+      var hrefFile = a.getAttribute('href').split('#')[0];
+      if (src.indexOf(hrefFile) !== -1) {
+        a.classList.add('active');
+      }
+    });
+  });
+</script>
+
+<script>
+  // Mengontrol tema dari luar agar semua halaman iframe ikut berubah
+  const btnTema = document.getElementById('btn-tema-global');
+  const iconTema = document.getElementById('icon-tema');
+  const textTema = document.getElementById('text-tema');
+  const iframe = document.getElementById('konten');
+
+  let currentTheme = localStorage.getItem('arfelya-theme') || 'dark';
+
+  // Fungsi buat update tampilan tombol
+  function updateButton() {
+    if (currentTheme === 'light') {
+      iconTema.textContent = '🌙';
+      textTema.textContent = 'Gelap';
+      btnTema.style.background = 'rgba(124,58,237,0.15)';
+    } else {
+      iconTema.textContent = '☀️';
+      textTema.textContent = 'Terang';
+      btnTema.style.background = 'rgba(255,255,255,0.08)';
+    }
+  }
+
+  // Fungsi buat nyuruh halaman di dalam iframe ganti warna.
+  // Pakai postMessage (bukan akses DOM iframe langsung) supaya tetap jalan
+  // walau browser membatasi akses antar-dokumen untuk file lokal (file://).
+  function applyThemeToIframe() {
+    try {
+      iframe.contentWindow.postMessage({ type: 'arfelya-set-theme', theme: currentTheme }, '*');
+    } catch (e) {}
+  }
+
+  // Fungsi buat ganti warna header & sidebar (bagian luar/frame)
+  function applyFrameTheme() {
+    if (currentTheme === 'light') {
+      document.body.classList.add('theme-light');
+    } else {
+      document.body.classList.remove('theme-light');
+    }
+  }
+
+  // Pas tombol diklik
+  btnTema.addEventListener('click', () => {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('arfelya-theme', currentTheme);
+    updateButton();
+    applyFrameTheme();
+    applyThemeToIframe();
+  });
+
+  // Pastikan warna tetap teraplikasi tiap kali lu pindah menu
+  iframe.addEventListener('load', applyThemeToIframe);
+  
+  // Setelan awal pas web dibuka
+  updateButton();
+  applyFrameTheme();
+</script>
+
+</body>
+</html>
